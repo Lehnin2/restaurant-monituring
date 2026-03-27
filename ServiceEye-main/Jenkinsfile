@@ -1,0 +1,109 @@
+pipeline {
+    agent any
+    
+    environment {
+        DOCKER_REGISTRY = 'docker.io'
+        DOCKER_CREDENTIALS_ID = 'dockerhub-credentials'
+        IMAGE_NAME_BACKEND = 'serviceeye-backend'
+        IMAGE_NAME_FRONTEND = 'serviceeye-frontend'
+        IMAGE_TAG = "${env.BUILD_NUMBER}"
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'git rev-parse --short HEAD > .git/commit-id'
+                script {
+                    env.GIT_COMMIT_SHORT = readFile('.git/commit-id').trim()
+                }
+            }
+        }
+        
+        stage('Build Backend') {
+            steps {
+                script {
+                    echo "Building backend Docker image (no cache)..."
+                    sh """
+                        docker build --no-cache \
+                                     -t ${IMAGE_NAME_BACKEND}:${IMAGE_TAG} \
+                                     -t ${IMAGE_NAME_BACKEND}:latest \
+                                     -f Dockerfile .
+                    """
+                }
+            }
+        }
+        
+        stage('Build Frontend') {
+            steps {
+                script {
+                    echo "Building frontend Docker image (no cache)..."
+                    sh """
+                        docker build --no-cache \
+                                     -t ${IMAGE_NAME_FRONTEND}:${IMAGE_TAG} \
+                                     -t ${IMAGE_NAME_FRONTEND}:latest \
+                                     -f frontend/Dockerfile ./frontend
+                    """
+                }
+            }
+        }
+        
+        stage('Test') {
+            steps {
+                script {
+                    echo "Running tests..."
+                    // Add your test commands here
+                    sh """
+                        echo "Backend image built successfully"
+                        docker images | grep serviceeye
+                    """
+                }
+            }
+        }
+        
+        stage('Tag Images') {
+            steps {
+                script {
+                    echo "Tagging images for local deployment..."
+                    sh """
+                        docker tag ${IMAGE_NAME_BACKEND}:${IMAGE_TAG} ${IMAGE_NAME_BACKEND}:latest
+                        docker tag ${IMAGE_NAME_FRONTEND}:${IMAGE_TAG} ${IMAGE_NAME_FRONTEND}:latest
+                        echo "Images tagged successfully"
+                    """
+                }
+            }
+        }
+        
+        stage('Deploy') {
+            when {
+                branch 'main'
+            }
+            steps {
+                script {
+                    echo "Deploying to production..."
+                    sh """
+                        docker-compose down || true
+                        docker-compose up -d --force-recreate
+                        echo "Waiting for containers to start..."
+                        sleep 5
+                        docker-compose ps
+                        echo "Deployment complete!"
+                    """
+                }
+            }
+        }
+    }
+    
+    post {
+        always {
+            echo "Pipeline completed"
+            sh 'docker system prune -f || true'
+        }
+        success {
+            echo "✅ Build and deployment successful!"
+        }
+        failure {
+            echo "❌ Build or deployment failed!"
+        }
+    }
+}

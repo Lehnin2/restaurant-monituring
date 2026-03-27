@@ -1,0 +1,272 @@
+# ============================================================================
+# PYTHON & VIRTUAL ENVIRONMENTS
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+dist/
+build/
+.eggs/
+*.egg-info/
+-e .
+pip-wheel-metadata/
+
+# ============================================================================
+# MACHINE LEARNING & COMPUTER VISION
+# ============================================================================
+# YOLO Model Weights (Large binary files)
+*.pt
+*.pth
+*.weights
+*.onnx
+*.engine
+*.tflite
+*.pb
+*.h5
+
+# Training outputs
+runs/
+results/
+logs/
+checkpoints/
+*.mlflow/
+
+# ============================================================================
+# DATA & DATABASES
+# ============================================================================
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+data/
+datasets/
+*.csv
+*.json
+!tables.json
+!config/*.json
+
+# Videos (large media files)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+*.wmv
+*.webm
+*.m4v
+
+# Images (keep source, but ignore large collections)
+*.jpg
+*.jpeg
+*.png
+!docs/images/
+!frontend/public/images/
+
+# ============================================================================
+# MICROSOFT OFFICE & DOCUMENT FILES
+# ============================================================================
+# PowerPoint
+*.ppt
+*.pptx
+*.ppts
+
+# Word
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+
+# Excel
+*.xls
+*.xlsx
+*.xlsm
+*.xltx
+*.xltm
+*.xlam
+*.csv~
+
+# OneNote
+*.one
+
+# Access
+*.mdb
+*.accdb
+
+# Visio
+*.vsd
+*.vsdx
+
+# Other Office files
+*.pot
+*.potx
+*.otf
+*.odt
+*.rtf
+
+# ============================================================================
+# IDE & EDITOR
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+.atom/
+.vim/
+tags
+.elixir_ls/
+.helix/
+jsconfig.json
+*.code-workspace
+
+# ============================================================================
+# ENVIRONMENT & SECRETS
+# ============================================================================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.*.production
+
+# Secrets (never commit!)
+secrets/
+**/secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+
+# ============================================================================
+# DOCKER
+# ============================================================================
+.dockerignore
+docker-compose.override.yml
+.docker/
+
+# ============================================================================
+# NODE JS (Frontend)
+# ============================================================================
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm/
+dist/
+build/
+package-lock.json
+yarn.lock
+
+# ============================================================================
+# OPERATING SYSTEM
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ============================================================================
+# JUPYTER NOTEBOOKS
+# ============================================================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+*.ipynb~
+.jupyter/
+.ipykernel*
+
+# ============================================================================
+# TEMPORARY & BACKUP FILES
+# ============================================================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+*.swp
+*.swo
+*.orig
+.VC.db
+*.VC.db-shm
+*.VC.db-wal
+
+# ============================================================================
+# LOGS
+# ============================================================================
+*.log
+*.log.*
+logs/
+log/
+
+# ============================================================================
+# SYSTEM FILES
+# ============================================================================
+.DS_Store
+*.lastbuildstate
+
+# ============================================================================
+# CI/CD
+# ============================================================================
+.github/workflows/*.bak
+.travis.yml.bak
+.gitlab-ci.yml.bak
+
+# ============================================================================
+# PROJECT SPECIFIC
+# ============================================================================
+# Video streams and large media
+data/videos/
+data/models/
+video_cache/
+stream_cache/
+
+# Database backups
+*.sql
+*.sql.backup
+database_backup/
+
+# Temporary project files
+*.tmp.*
+temp/
+temp-*

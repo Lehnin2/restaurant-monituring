@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: serviceeye_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smart_service_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - serviceeye_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Backend API
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: serviceeye_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config:/app/config
+      - ./models:/app/models
+      - ./logs:/app/logs
+      # For development: mount source code
+      # - ./src:/app/src
+    environment:
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=smart_service_db
+      - DATABASE_USER=postgres
+      - DATABASE_PASSWORD=postgres
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - serviceeye_network
+    restart: unless-stopped
+    # Enable camera access (if using USB camera)
+    devices:
+      - /dev/video0:/dev/video0
+    privileged: true
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: serviceeye_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - serviceeye_network
+    restart: unless-stopped
+
+networks:
+  serviceeye_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

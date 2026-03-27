@@ -1,0 +1,21 @@
+# Core dependencies
+opencv-python==4.8.1.78
+ultralytics==8.1.0
+numpy==1.24.3
+pyyaml==6.0.1
+
+# API
+fastapi==0.104.1
+uvicorn==0.24.0
+websockets==12.0
+python-multipart==0.0.6
+
+# Database
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+alembic==1.12.1
+
+# Utilities
+pydantic==2.5.0
+pydantic-settings==2.1.0
+pillow==10.1.0

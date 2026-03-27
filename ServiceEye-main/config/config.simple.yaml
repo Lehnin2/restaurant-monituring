@@ -1,0 +1,53 @@
+camera:
+  source: 0
+  fps: 30
+detection:
+  model_path: yolov8n.pt
+  pose_model_path: yolov8n-pose.pt
+  confidence_threshold: 0.5
+  use_pose_estimation: false
+tracking:
+  max_age: 50
+  min_hits: 3
+  iou_threshold: 0.25
+analytics:
+  wait_time_threshold: 300
+  dwell_time_threshold: 10
+  food_item_threshold: 2
+database:
+  host: 127.0.0.1
+  port: 5432
+  name: smart_service_db
+  user: postgres
+  password: postgres
+api:
+  host: 0.0.0.0
+  port: 8086
+cameras:
+- id: fdsqfqs
+  source: '0'
+  name: dqfqsddf
+  enabled: true
+zones:
+  tables:
+  - id: 1
+    bbox:
+    - 93
+    - 156
+    - 669
+    - 532
+    capacity: 4
+    zone: main
+  staff_only:
+  - name: kitchen
+    bbox:
+    - 0
+    - 0
+    - 100
+    - 720
+  - name: bar
+    bbox:
+    - 1180
+    - 0
+    - 1280
+    - 720
